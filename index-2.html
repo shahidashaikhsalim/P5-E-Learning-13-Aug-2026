@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ - الصَّفُّ الْخَامِسُ الِابْتِدَائِيُّ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EE;
+    --ink:#2B2A28;
+    --ink-soft:#5B564C;
+    --teal:#0F6E56;
+    --teal-bg:#E7F2ED;
+    --terracotta:#C1662F;
+    --terracotta-bg:#FBEAE0;
+    --card:#FFFFFF;
+    --border:#E7E0CF;
+    --danger:#B23B3B;
+    --danger-bg:#F8E7E5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    line-height:1.9;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 4rem;}
+  .hero{text-align:center;padding:1rem 0 2.5rem;}
+  .hero h1{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:clamp(26px,5vw,40px);
+    margin:0 0 .5rem;
+    color:var(--teal);
+  }
+  .hero p{color:var(--ink-soft);font-size:15px;margin:0;}
+  .divider{display:flex;justify-content:center;gap:10px;margin:2.5rem 0;}
+  .divider span{width:8px;height:8px;background:var(--terracotta);transform:rotate(45deg);opacity:.55;}
+  .divider span:nth-child(2n){background:var(--teal);}
+  .topic{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.75rem 1.5rem;
+    margin-bottom:1.5rem;
+  }
+  .topic-label{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;color:var(--teal);font-weight:700;margin-bottom:.5rem;
+  }
+  .topic-label svg{width:16px;height:16px;flex:none;}
+  .topic h2{font-family:'Amiri',serif;font-size:22px;margin:0 0 .75rem;}
+  .topic blockquote{
+    font-family:'Amiri',serif;font-size:19px;color:var(--teal);
+    background:var(--teal-bg);border-radius:10px;padding:1rem 1.25rem;margin:0 0 1rem;
+  }
+  .topic p{font-size:16px;color:var(--ink-soft);margin:0 0 .9rem;}
+  .topic p:last-child{margin-bottom:0;}
+  .quiz-hero{text-align:center;margin:3rem 0 1.5rem;}
+  .quiz-hero h2{font-family:'Amiri',serif;font-size:28px;color:var(--terracotta);margin:0 0 .4rem;}
+  .quiz-hero p{color:var(--ink-soft);font-size:15px;margin:0;}
+  .quiz-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem 1.5rem;}
+  .q-meta{font-size:13px;color:var(--ink-soft);margin:0 0 4px;}
+  .progress{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin:0 0 20px;}
+  .progress-bar{height:100%;background:var(--terracotta);border-radius:3px;transition:width .3s;}
+  .q-text{font-size:18px;font-weight:500;margin:0 0 16px;}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt-btn{
+    text-align:right;font-family:'Tajawal',sans-serif;font-size:15px;
+    padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;
+    background:var(--card);color:var(--ink);cursor:pointer;
+    transition:border-color .15s,background .15s;
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--terracotta);}
+  .opt-btn.correct{border-color:var(--teal);background:var(--teal-bg);color:var(--teal);font-weight:700;}
+  .opt-btn.wrong{border-color:var(--danger);background:var(--danger-bg);color:var(--danger);font-weight:700;}
+  .feedback{margin-top:14px;font-size:14px;color:var(--ink-soft);min-height:20px;}
+  .next-btn{
+    display:block;margin:18px 0 0 auto;font-family:'Tajawal',sans-serif;font-weight:700;
+    font-size:15px;padding:10px 22px;border:none;border-radius:10px;
+    background:var(--teal);color:#fff;cursor:pointer;
+  }
+  .result{text-align:center;padding:1rem 0;}
+  .result .score{font-family:'Amiri',serif;font-size:34px;color:var(--teal);margin:0 0 8px;}
+  .result .msg{color:var(--ink-soft);font-size:15px;margin:0 0 22px;}
+  .restart-btn{
+    font-family:'Tajawal',sans-serif;font-weight:700;font-size:15px;
+    padding:10px 26px;border:none;border-radius:10px;background:var(--terracotta);color:#fff;cursor:pointer;
+  }
+  footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:3rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ</h1>
+    <p>الصَّفُّ الْخَامِسُ الِابْتِدَائِيُّ &mdash; اقْرَأِ النَّصَّ ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ</p>
+  </header>
+
+  <section class="topic">
+    <div class="topic-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 7h7.5l-6 4.5 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.5h7.5z"/></svg>
+      الْقِرَاءَةُ
+    </div>
+    <h2>الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ</h2>
+    <blockquote>«الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ» &mdash; قَالَهُ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ</blockquote>
+    <p>أَرْسَلَ اللهُ رَسُولَهُ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ لِإِتْمَامِ أَخْلَاقِ النَّاسِ عَامَّةً، فَعَلَى الْمُسْلِمِ أَنْ يَقْتَدِيَ بِأَخْلَاقِهِ مِنْ كَلَامِهِ تِجَاهَ الْآخَرِينَ إِلَى مُعَامَلَتِهِ مَعَ أَعْدَائِهِ وَلَا سِيَّمَا أَصْحَابِهِ، فَهُوَ رَسُولُ اللهِ وَقُدْوَتُنَا فِي حَيَاتِنَا الْيَوْمِيَّةِ.</p>
+    <p>إِذَنْ عَلَى الْمُؤْمِنِ أَنْ يَهْتَمَّ بِمَنْ حَوْلَهُ مِنْ أَقْرِبَائِهِ أَوْ أَصْدِقَائِهِ، كَيْ يَكْتَسِبَ مِنْهُمْ مَا يُحْسِنُ أَخْلَاقَهُ وَتَصَرُّفَاتِهِ، وَيَنْصَحَهُمْ وَيُنَبِّهَهُمْ إِذَا وَجَدَ فِيهِمْ مَا يُشِينُهُمْ، مِنْ غَيْرِ أَنْ يَعِيبَهُمْ وَيَفْضَحَهُمْ أَمَامَ النَّاسِ.</p>
+  </section>
+
+  <div class="divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <section class="topic">
+    <div class="topic-label" style="color:var(--terracotta);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 7h7.5l-6 4.5 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.5h7.5z"/></svg>
+      الصِّدْقُ صِفَةُ الْمِرْآةِ
+    </div>
+    <p>الصِّدْقُ صِفَةٌ تَتَمَيَّزُ بِهَا الْمِرْآةُ، فَهِيَ تُرِينَا وَتُظْهِرُ لَنَا طَبِيعَتَنَا الْحَقِيقِيَّةَ وَلَا تُخْفِي عَنَّا شَيْئًا مِنْ مَعَايِبِنَا. فَإِذَا رَأَيْنَا شَخْصًا يُعْجِبُنَا خُلُقُهُ فَاعْلَمْ أَنَّ مَنْ يُرَبِّيهِ وَيُصَاحِبُهُ مِنَ الْوَالِدَيْنِ أَوِ الْأَسَاتِذَةِ أَوِ الْأَصْدِقَاءِ ذَوُو أَخْلَاقٍ رَفِيعَةٍ، وَكَذَلِكَ الْعَكْسُ.</p>
+    <p>وَالسَّبَبُ فِي ذَلِكَ أَنَّ الْمُؤْمِنَ، كَالْمِرْآةِ، لَا يَتْرُكُ أَخَاهُ الْمُؤْمِنَ إِذَا وَجَدَ فِيهِ مَا يُشِينُهُ إِلَّا وَيُنَبِّهُهُ عَنْهُ، وَيَتَحَلَّى بِالْجَمِيلِ الَّذِي يَجِدُهُ عِنْدَ صَاحِبِهِ. وَإِلَيْكُمْ قِصَّةٌ قَصِيرَةٌ تَشْمَلُ عَلَى سِمَاتِ الْمُؤْمِنِ الْمِثَالِيِّ لَعَلَّهَا تَنْفَعُنَا فِي حَيَاتِنَا الْيَوْمِيَّةِ.</p>
+  </section>
+
+  <div class="divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <section class="topic">
+    <div class="topic-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 7h7.5l-6 4.5 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.5h7.5z"/></svg>
+      الْقِصَّةُ
+    </div>
+    <h2>مُعَاذٌ وَآدَابُ النَّصِيحَةِ</h2>
+    <p>كَانَ مُعَاذٌ يُصَاحِبُ أَبَاهُ أَكْثَرَ مِمَّا يُصَاحِبُ أَصْدِقَاءَهُ، وَكَانَ أَبُو مُعَاذٍ رَجُلًا صَالِحًا لَطِيفًا حَلِيمًا. فَفِي لَيْلَةٍ مِنَ اللَّيَالِي أَرَادَ مُعَاذٌ الذَّهَابَ إِلَى الْمَسْجِدِ مَعَ أُسْرَتِهِ لِصَلَاةِ الْعِشَاءِ، وَقَدْ غَادَرُوا مِنَ الْبَيْتِ مُتَأَخِّرًا لِانْشِغَالِهِ بِبَعْضِ وَاجِبِهِ الْمَنْزِلِيِّ.</p>
+    <p>وَفِي أَثْنَاءِ طَرِيقِهِ مَشْيًا إِلَى الْمَسْجِدِ، وَجَدَ مَجْمُوعَةً صَغِيرَةً مِنَ الشَّبَابِ فِي أَعْمَارِهِ يَلْعَبُونَ كُرَةَ الْقَدَمِ فِي الْحَدِيقَةِ وَيَرْفَعُونَ أَصْوَاتَهُمْ وَهُمْ قَرِيبُونَ مِنَ الْمَسْجِدِ، فَيُؤَدِّي ذَلِكَ إِلَى إِزْعَاجِ الْمُصَلِّينَ. فَاسْتَأْذَنَ مُعَاذٌ وَالِدَهُ كَيْ يَتَأَخَّرَ عَنْ أَدَاءِ الصَّلَاةِ مَعَ الْأُسْرَةِ، لِأَنَّهُ أَرَادَ أَنْ يُرْشِدَ هَؤُلَاءِ الشَّبَابَ إِلَى الْمَسْجِدِ لَعَلَّهُمْ يُصَلُّونَ جَمَاعَةً مَعَهُ.</p>
+    <p>اتَّجَهَ مُعَاذٌ إِلَيْهِمْ نَاوِيًا النَّصِيحَةَ، فَخَطَرَ عَلَى بَالِهِ كَيْفِيَّةُ النُّصْحِ الَّذِي تَعَلَّمَهُ مِنْ أَبِيهِ حِينَ يُوَاجِهُ النَّاسَ، وَتَذَكَّرَ قَوْلَ وَالِدِهِ أَنَّهُ يَنْبَغِي أَنْ يُحْسِنَ ظَنَّهُ بِالْآخَرِينَ مَهْمَا كَانَ فِعْلُهُمْ، لِأَنَّ الْإِنْسَانَ يَجْهَلُ مَا لَا يَظْهَرُ أَمَامَ عَيْنَيْهِ. فَلَمَّا وَصَلَ وَسَلَّمَ عَلَيْهِمْ سَأَلَهُمْ بِلُطْفٍ: "هَلْ سَمَحْتُمْ، لِمَاذَا تَلْعَبُونَ الْكُرَةَ فِي الْحَدِيقَةِ؟ هَلْ تَعْلَمُونَ أَنَّ هُنَاكَ مَلْعَبًا جَانِبَ الْمَسْجِدِ مَفْتُوحًا بَعْدَ صَلَاةِ الْعِشَاءِ إِلَى مُنْتَصَفِ اللَّيْلِ؟" فَقَالَ أَحَدُهُمْ: "عِنْدَنَا امْتِحَانُ الرِّيَاضِيَّاتِ صَبَاحَ غَدٍ، وَتَعِبْنَا مِنَ الْمُذَاكَرَةِ فَأَرَدْنَا تَغْيِيرَ الْجَوِّ، وَلُعْبَةُ الْكُرَةِ مِنْ هِوَايَاتِنَا."</p>
+    <p>بِحُسْنِ قَوْلِهِ وَلَطَافَةِ نَصِيحَتِهِ، تَوَقَّفَ الشَّبَابُ كُلُّهُمْ عَنِ اللَّعْبَةِ وَاتَّجَهُوا مَعَ مُعَاذٍ إِلَى الْمَسْجِدِ فَتَوَضَّؤُوا وَصَلَّوْا جَمَاعَةً. وَبَعْدَ انْتِهَائِهِمْ مِنَ الصَّلَاةِ، شَكَرَ الشَّبَابُ مُعَاذًا عَلَى تَذْكِيرِهِ بِأَجْرِ الْجَمَاعَةِ وَنَصِيحَتِهِ اللَّيِّنَةِ. اسْتَأْذَنَ مُعَاذٌ قَائِلًا: "هَلْ بِإِمْكَانِي أَنْ أَلْعَبَ الْكُرَةَ مَعَكُمْ نَظَرًا لِقِلَّةِ عَدَدِكُمْ؟" قَالُوا: "تَفَضَّلْ يَا مُعَاذُ، فَقَدْ صَلَّيْنَا جَمَاعَةً فَلَا مَانِعَ مِنْ أَنْ نَلْعَبَ جَمَاعَةً. إِنَّنَا تَأَثَّرْنَا بِحُسْنِ نَصِيحَتِكَ فَأَنْتَ لَسْتَ مِمَّنْ يَزْجُرُنَا وَلَا يَنْهَرُنَا. بَارَكَ اللهُ فِيكَ وَفِي مَنْ يَغْرِسُ فِي نَفْسِكَ الْأَخْلَاقَ الْحَسَنَةَ."</p>
+    <p>فَسَأَلَ مُعَاذٌ: "قَدْ أَقَامَ الْمُؤَذِّنُ لِصَلَاةِ الْعِشَاءِ، وَأَظُنُّ أَنَّنِي لَنْ أَلْحَقَ بِهِمْ. أَوَعَلِمْتُمْ أَنَّ مَنْ صَلَّى الْعِشَاءَ جَمَاعَةً أَجْرُهُ كَمَنْ قَامَ نِصْفَ اللَّيْلِ؟ وَقَدْ تَأَخَّرْتُ لِلصَّلَاةِ، فَهَلْ أَجِدُ أَحَدًا مِنْكُمْ يُسَاعِدُ أَخَاكُمْ لِيَنَالَ ذَلِكَ الْأَجْرَ؟"</p>
+  </section>
+
+  <div class="divider"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <section class="topic">
+    <div class="topic-label" style="color:var(--terracotta);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 7h7.5l-6 4.5 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.5h7.5z"/></svg>
+      الدَّرْسُ الْمُسْتَفَادُ
+    </div>
+    <p>مِنْ هَذِهِ الْقِصَّةِ نَتَعَلَّمُ أَنَّ مُعَاذًا تَحَلَّى بِخُلُقٍ حَسَنٍ وَأَرَادَ خَيْرًا لِلْآخَرِينَ، وَأَنَّ الشَّبَابَ تَأَثَّرُوا بِأَخْلَاقِ مُعَاذٍ الْحَسَنَةِ حَيْثُ إِنَّهُمْ قَبِلُوا النَّصِيحَةَ وَاعْتَرَفُوا بِأَخْطَائِهِمْ.</p>
+    <p>ذَلِكَ يَنْبَغِي لِلْمُسْلِمِ أَنْ يَكُونَ مِرْآةً لِأَخِيهِ تُرِيهِ مَحَاسِنَهُ وَمَعَايِبَهُ، فَيَنْصَحَهُ لِيَدْفَعَ عَنْهُ السُّوءَ مِنْ غَيْرِ زَجْرٍ وَلَا جِدَالٍ. وَلَا شَكَّ عَلَيْنَا أَنْ نَقْبَلَ النَّصِيحَةَ، فَإِنَّنَا بِذَلِكَ نَكْتَسِبُ صُورَةً جَمِيلَةً يُرِينَا إِيَّاهَا صَاحِبُنَا النَّاصِحُ.</p>
+  </section>
+
+  <section class="quiz-hero">
+    <h2>اخْتَبِرْ فَهْمَكَ</h2>
+    <p>عَشْرَةُ أَسْئِلَةٍ حَوْلَ حَدِيثِ «الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ» وَقِصَّةِ مُعَاذٍ</p>
+  </section>
+
+  <div class="quiz-card">
+    <div id="quiz-area"></div>
+  </div>
+
+  <footer>خُصِّصَ هَذَا الدَّرْسُ لِطُلَّابِ الصَّفِّ الْخَامِسِ الِابْتِدَائِيِّ &mdash; الْوَحْدَةُ التَّاسِعَةُ</footer>
+</div>
+
+<script>
+const questions = [
+  {q: "مَاذَا قَالَ الرَّسُولُ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ عَنِ الْمُؤْمِنِ؟", opts: ["الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ", "الْمُؤْمِنُ أَخُو الْمُؤْمِنِ", "الْمُؤْمِنُ صَدِيقُ الْمُؤْمِنِ", "الْمُؤْمِنُ نُورُ الْمُؤْمِنِ"], correct: 0, fb: "صَحِيحٌ! هَذَا هُوَ نَصُّ الْحَدِيثِ الشَّرِيفِ: «الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ»."},
+  {q: "لِمَاذَا أَرْسَلَ اللهُ رَسُولَهُ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ؟", opts: ["لِإِتْمَامِ أَخْلَاقِ النَّاسِ عَامَّةً", "لِتَعْلِيمِ النَّاسِ الْقِرَاءَةَ فَقَطْ", "لِبِنَاءِ الْمَسَاجِدِ", "لِجَمْعِ الْأَمْوَالِ"], correct: 0, fb: "صَحِيحٌ! أَرْسَلَهُ اللهُ لِإِتْمَامِ أَخْلَاقِ النَّاسِ عَامَّةً، فَهُوَ قُدْوَتُنَا فِي حَيَاتِنَا الْيَوْمِيَّةِ."},
+  {q: "مَعَ مَنْ كَانَ مُعَاذٌ يُصَاحِبُ أَكْثَرَ مِمَّا يُصَاحِبُ أَصْدِقَاءَهُ؟", opts: ["وَالِدَهُ", "أُخْتَهُ", "جَارَهُ", "مُعَلِّمَهُ"], correct: 0, fb: "صَحِيحٌ! كَانَ مُعَاذٌ يُصَاحِبُ أَبَاهُ أَكْثَرَ مِمَّا يُصَاحِبُ أَصْدِقَاءَهُ، وَكَانَ أَبُوهُ رَجُلًا صَالِحًا لَطِيفًا حَلِيمًا."},
+  {q: "لِمَاذَا تَأَخَّرَ مُعَاذٌ وَأُسْرَتُهُ عَنِ الذَّهَابِ إِلَى الْمَسْجِدِ فِي تِلْكَ اللَّيْلَةِ؟", opts: ["لِانْشِغَالِهِ بِبَعْضِ وَاجِبِهِ الْمَنْزِلِيِّ", "لِأَنَّهُمْ كَانُوا نَائِمِينَ", "لِأَنَّ الطَّرِيقَ كَانَ بَعِيدًا", "لِأَنَّهُمْ كَانُوا مَرْضَى"], correct: 0, fb: "صَحِيحٌ! غَادَرُوا الْبَيْتَ مُتَأَخِّرِينَ لِانْشِغَالِ مُعَاذٍ بِبَعْضِ وَاجِبِهِ الْمَنْزِلِيِّ."},
+  {q: "مَاذَا وَجَدَ مُعَاذٌ فِي طَرِيقِهِ إِلَى الْمَسْجِدِ؟", opts: ["مَجْمُوعَةً مِنَ الشَّبَابِ يَلْعَبُونَ كُرَةَ الْقَدَمِ قُرْبَ الْمَسْجِدِ", "مَجْمُوعَةً مِنَ الْأَطْفَالِ يَبِيعُونَ الْحَلْوَى", "رَجُلًا يَبْحَثُ عَنِ الْمَسْجِدِ", "مَجْمُوعَةً مِنَ النَّاسِ يَتَشَاجَرُونَ"], correct: 0, fb: "صَحِيحٌ! وَجَدَ شَبَابًا فِي أَعْمَارِهِ يَلْعَبُونَ الْكُرَةَ وَيَرْفَعُونَ أَصْوَاتَهُمْ قُرْبَ الْمَسْجِدِ، فَآذَى ذَلِكَ الْمُصَلِّينَ."},
+  {q: "لِمَاذَا اسْتَأْذَنَ مُعَاذٌ وَالِدَهُ أَنْ يَتَأَخَّرَ عَنِ الصَّلَاةِ مَعَ الْأُسْرَةِ؟", opts: ["لِأَنَّهُ أَرَادَ أَنْ يُرْشِدَ الشَّبَابَ إِلَى الْمَسْجِدِ لِيُصَلُّوا جَمَاعَةً مَعَهُ", "لِأَنَّهُ أَرَادَ أَنْ يَلْعَبَ مَعَهُمُ الْكُرَةَ فَقَطْ", "لِأَنَّهُ كَانَ مُتْعَبًا وَلَا يُرِيدُ الصَّلَاةَ", "لِأَنَّهُ نَسِيَ حَاجَتَهُ فِي الْبَيْتِ"], correct: 0, fb: "صَحِيحٌ! أَرَادَ مُعَاذٌ أَنْ يَنْصَحَ الشَّبَابَ وَيُرْشِدَهُمْ إِلَى الْمَسْجِدِ لِيُصَلُّوا جَمَاعَةً."},
+  {q: "بِمَاذَا ذَكَّرَ مُعَاذٌ الشَّبَابَ حِينَ وَصَلَ إِلَيْهِمْ بِلُطْفٍ؟", opts: ["بِوُجُودِ مَلْعَبٍ بِجَانِبِ الْمَسْجِدِ مَفْتُوحٍ بَعْدَ صَلَاةِ الْعِشَاءِ", "بِأَنَّ اللَّعِبَ حَرَامٌ فِي كُلِّ وَقْتٍ", "بِأَنَّهُ سَيُخْبِرُ وَالِدَيْهِمْ عَنْهُمْ", "بِأَنَّهُ سَيَأْخُذُ الْكُرَةَ مِنْهُمْ"], correct: 0, fb: "صَحِيحٌ! ذَكَّرَهُمْ بِلُطْفٍ بِوُجُودِ مَلْعَبٍ بِجَانِبِ الْمَسْجِدِ مَفْتُوحٍ بَعْدَ الْعِشَاءِ إِلَى مُنْتَصَفِ اللَّيْلِ، دُونَ أَنْ يُعَنِّفَهُمْ."},
+  {q: "مَاذَا فَعَلَ الشَّبَابُ بَعْدَ أَنْ سَمِعُوا نَصِيحَةَ مُعَاذٍ؟", opts: ["تَوَقَّفُوا عَنِ اللَّعِبِ وَتَوَضَّؤُوا وَصَلَّوْا جَمَاعَةً مَعَهُ", "اسْتَمَرُّوا فِي اللَّعِبِ وَلَمْ يَسْتَجِيبُوا", "غَضِبُوا مِنْهُ وَتَرَكُوهُ", "ذَهَبُوا إِلَى بُيُوتِهِمْ مُبَاشَرَةً"], correct: 0, fb: "صَحِيحٌ! تَأَثَّرُوا بِحُسْنِ قَوْلِهِ وَلَطَافَةِ نَصِيحَتِهِ، فَتَوَقَّفُوا عَنِ اللَّعِبِ وَصَلَّوْا جَمَاعَةً."},
+  {q: "مَاذَا قَالَ مُعَاذٌ لَهُمْ عَنْ فَضْلِ صَلَاةِ الْعِشَاءِ فِي جَمَاعَةٍ؟", opts: ["مَنْ صَلَّاهَا جَمَاعَةً فَأَجْرُهُ كَمَنْ قَامَ نِصْفَ اللَّيْلِ", "أَنَّهَا أَقْصَرُ صَلَاةٍ فِي الْيَوْمِ", "أَنَّهَا لَا تَحْتَاجُ إِلَى وُضُوءٍ", "أَنَّهَا تُصَلَّى قَبْلَ الْمَغْرِبِ"], correct: 0, fb: "صَحِيحٌ! قَالَ مُعَاذٌ: مَنْ صَلَّى الْعِشَاءَ جَمَاعَةً فَأَجْرُهُ كَمَنْ قَامَ نِصْفَ اللَّيْلِ."},
+  {q: "مَا الدَّرْسُ الَّذِي نَتَعَلَّمُهُ مِنْ هَذِهِ الْقِصَّةِ؟", opts: ["أَنْ يَكُونَ الْمُسْلِمُ مِرْآةً لِأَخِيهِ يَنْصَحُهُ بِرِفْقٍ مِنْ غَيْرِ زَجْرٍ وَلَا جِدَالٍ", "أَنْ يَتْرُكَ الْمُسْلِمُ صَدِيقَهُ عِنْدَ أَوَّلِ خَطَأٍ", "أَنْ يَتَجَنَّبَ الْمُسْلِمُ نُصْحَ إِخْوَانِهِ", "أَنَّ اللَّعِبَ مُحَرَّمٌ فِي الْإِسْلَامِ"], correct: 0, fb: "صَحِيحٌ! يَنْبَغِي لِلْمُسْلِمِ أَنْ يَكُونَ مِرْآةً لِأَخِيهِ، يُرِيهِ مَحَاسِنَهُ وَمَعَايِبَهُ، وَيَنْصَحُهُ بِرِفْقٍ مِنْ غَيْرِ زَجْرٍ وَلَا جِدَالٍ."}
+];
+let current = 0;
+let score = 0;
+let answered = false;
+
+function render() {
+  const area = document.getElementById('quiz-area');
+  if (current >= questions.length) {
+    let msg = score === questions.length ? 'مُمْتَازٌ! لَقَدْ أَجَبْتَ عَنْ كُلِّ الْأَسْئِلَةِ بِشَكْلٍ صَحِيحٍ' : score >= questions.length/2 ? 'جَيِّدٌ! رَاجِعِ النَّصَّ مَرَّةً أُخْرَى' : 'حَاوِلْ قِرَاءَةَ النَّصِّ مَرَّةً أُخْرَى';
+    area.innerHTML = '<div class="result"><p class="score">النَّتِيجَةُ: ' + score + ' مِنْ ' + questions.length + '</p><p class="msg">' + msg + '</p><button class="restart-btn" onclick="restart()">أَعِدِ الْمُحَاوَلَةَ</button></div>';
+    return;
+  }
+  const item = questions[current];
+  area.innerHTML =
+    '<p class="q-meta">السُّؤَالُ ' + (current+1) + ' مِنْ ' + questions.length + '</p>' +
+    '<div class="progress"><div class="progress-bar" style="width:' + ((current)/questions.length*100) + '%"></div></div>' +
+    '<p class="q-text">' + item.q + '</p>' +
+    '<div class="opts" id="opts"></div>' +
+    '<div class="feedback" id="feedback"></div>' +
+    '<div id="next-wrap"></div>';
+  const optsDiv = document.getElementById('opts');
+  item.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.className = 'opt-btn';
+    btn.id = 'opt-' + i;
+    btn.onclick = () => selectAnswer(i);
+    optsDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const item = questions[current];
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  document.getElementById('opt-' + item.correct).classList.add('correct');
+  if (i !== item.correct) {
+    document.getElementById('opt-' + i).classList.add('wrong');
+  } else {
+    score++;
+  }
+  document.getElementById('feedback').textContent = item.fb;
+  const nextWrap = document.getElementById('next-wrap');
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'next-btn';
+  nextBtn.textContent = current === questions.length - 1 ? 'إِظْهَارُ النَّتِيجَةِ' : 'السُّؤَالُ التَّالِي';
+  nextBtn.onclick = () => { current++; answered = false; render(); };
+  nextWrap.appendChild(nextBtn);
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  answered = false;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
